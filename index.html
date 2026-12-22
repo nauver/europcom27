@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EuroPCom 2027 — Navigating fragmented realities | European Committee of the Regions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="images/hero-fimi-workshop1.jpg" media="(min-width: 760px)">
+<link rel="preload" as="image" href="images/hero-fimi-workshop1-m.jpg" media="(max-width: 759px)">
+<style>
+  :root {
+    --cor-blue: #003399;
+    --cor-blue-dark: #002266;
+    --cor-blue-mid: #1a4fb4;
+    --cor-blue-light: #e6ecf7;
+    --eu-yellow: #FFD617;
+    --eu-yellow-hover: #ffc400;
+    --ink: #1d1d1d;
+    --muted: #595959;
+    --border: #d6d6d6;
+    --bg: #ffffff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Open Sans', Arial, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: var(--cor-blue); }
+  img { max-width: 100%; display: block; }
+
+  /* ---------- EU official banner ---------- */
+  .eu-banner {
+    background: #000; color: #fff; font-size: 13px;
+    padding: 6px 24px; display: flex; align-items: center; gap: 10px;
+  }
+  .eu-banner .flag {
+    width: 20px; height: 14px; background: #003399;
+    display: inline-flex; align-items: center; justify-content: center;
+    color: #FFD617; font-size: 10px;
+  }
+  .eu-banner .flag::before { content: '★'; }
+  .eu-banner .verify { margin-left: 8px; color: #fff; text-decoration: none; font-size: 13px; }
+  .eu-banner .verify::after { content: ' ⌄'; }
+
+  /* ---------- Header ---------- */
+  header.site-header {
+    background: var(--cor-blue); padding: 16px 32px; color: #fff; position: relative;
+  }
+  .header-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px; max-width: 1400px; margin: 0 auto;
+  }
+  .logo-group {
+    display: flex; align-items: center;
+    text-decoration: none;
+    padding: 4px 6px;
+  }
+  .cor-logo-img {
+    width: 68px; height: auto; display: block;
+  }
+  .header-nav {
+    display: flex; align-items: center; gap: 28px; flex: 1;
+    justify-content: center; font-size: 15px; font-weight: 600;
+  }
+  .header-nav a {
+    color: #fff; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 0; border-bottom: 2px solid transparent; transition: border-color 0.2s;
+  }
+  .header-nav a::after { content: ' ⌄'; opacity: 0.8; font-size: 12px; }
+  .header-nav a.no-caret::after { content: none; }
+  .header-nav a:hover { border-bottom-color: var(--eu-yellow); }
+  .header-punchline {
+    flex: 1; text-align: center;
+    color: #fff; font-size: 16px; font-weight: 400;
+    letter-spacing: 0.01em; line-height: 1.3;
+    padding: 0 24px;
+  }
+  .header-punchline strong {
+    font-weight: 700; letter-spacing: -0.005em;
+  }
+  .header-punchline .accent {
+    color: var(--eu-yellow); font-style: italic; font-weight: 400;
+  }
+  .header-punchline .sep {
+    display: inline-block; margin: 0 10px; opacity: 0.5;
+  }
+  @media (max-width: 960px) {
+    .header-punchline { display: none; }
+  }
+  .header-right { display: flex; align-items: center; gap: 18px; font-size: 14px; }
+  .header-right a { color: #fff; text-decoration: none; }
+  .search-box {
+    display: flex; align-items: stretch; background: #fff; border-radius: 4px; overflow: hidden; width: 240px;
+  }
+  .search-box input { flex: 1; border: 0; padding: 0 12px; font-family: inherit; font-size: 14px; outline: none; }
+  .search-box button {
+    background: var(--cor-blue); color: #fff; border: 0; width: 40px; cursor: pointer; font-size: 16px;
+  }
+  @media (max-width: 960px) {
+    .header-nav, .header-right .search-box { display: none; }
+  }
+
+  /* ---------- HERO — layered, scroll-driven ---------- */
+  .hero {
+    position: relative;
+    height: clamp(620px, 90vh, 900px);
+    overflow: hidden;
+    color: #fff;
+    isolation: isolate;
+  }
+  .hero-media {
+    position: absolute; inset: -4% -2%; z-index: 0;
+    background-image: url('images/hero-fimi-workshop1.jpg');
+    background-size: cover; background-position: center 35%;
+    will-change: transform;
+    transform: translate3d(0, var(--sy, 0px), 0) scale(var(--sz, 1));
+    transition: transform 0.05s linear;
+  }
+  @media (max-width: 759px) {
+    .hero-media { background-image: url('images/hero-fimi-workshop1-m.jpg'); background-position: 35% center; }
+  }
+  /* Stratified gradient overlay for legibility */
+  .hero-scrim {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(0,34,102,0.65) 0%, rgba(0,34,102,0.2) 28%, rgba(0,0,0,0) 48%, rgba(0,0,0,0.15) 72%, rgba(0,34,102,0.75) 100%),
+      linear-gradient(90deg, rgba(0,34,102,0.55) 0%, rgba(0,34,102,0.15) 45%, rgba(0,0,0,0) 100%);
+  }
+  .hero-inner {
+    position: relative; z-index: 2; height: 100%;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 60px 32px; max-width: 1200px; margin: 0 auto;
+  }
+  .hero-chips {
+    display: flex; align-items: center; gap: 14px; margin-bottom: 28px; flex-wrap: wrap;
+    opacity: 0; animation: fadeIn 0.8s ease 0.1s forwards;
+  }
+  .chip-yellow {
+    background: var(--eu-yellow); color: var(--cor-blue); font-weight: 700;
+    font-size: 15px; padding: 7px 16px; border-radius: 2px;
+  }
+  .chip-date {
+    color: #fff; font-weight: 700; font-size: 15px; padding: 7px 0;
+    text-shadow: 0 1px 8px rgba(0,0,0,0.4);
+  }
+  .hero h1 {
+    font-size: clamp(44px, 7vw, 84px);
+    font-weight: 700; line-height: 1.02; letter-spacing: -0.02em;
+    margin-bottom: 24px; max-width: 900px;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.4);
+    opacity: 0; transform: translateY(16px);
+    animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+  }
+  .hero .tagline {
+    font-size: clamp(20px, 2.4vw, 28px); font-weight: 400;
+    margin-bottom: 36px; max-width: 720px; line-height: 1.3;
+    text-shadow: 0 1px 12px rgba(0,0,0,0.4);
+    opacity: 0; animation: fadeIn 0.9s ease 0.5s forwards;
+  }
+  .hero .meta {
+    display: flex; gap: 32px; font-size: 16px; flex-wrap: wrap;
+    text-shadow: 0 1px 8px rgba(0,0,0,0.5);
+    opacity: 0; animation: fadeIn 0.9s ease 0.7s forwards;
+  }
+  .hero .meta div { display: inline-flex; align-items: center; gap: 8px; }
+  .hero .meta .ico {
+    width: 22px; height: 22px; border: 1.5px solid #fff; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 12px;
+  }
+  .hero-credit {
+    position: absolute; z-index: 2; bottom: 14px; right: 18px;
+    background: rgba(0,0,0,0.45); color: #fff; font-size: 11px;
+    padding: 4px 10px; letter-spacing: 0.02em;
+  }
+  @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { to { opacity: 1; } }
+
+  /* ---------- TOC ---------- */
+  .content-shell { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+  .toc {
+    border: 1px solid var(--border); padding: 24px 28px; margin: 48px auto; max-width: 1100px;
+  }
+  .toc h2 { font-size: 20px; font-weight: 700; margin-bottom: 12px; }
+  .toc ul { list-style: none; }
+  .toc li { padding: 6px 0; }
+  .toc li::before { content: '•'; color: var(--cor-blue); margin-right: 10px; }
+  .toc a { color: var(--cor-blue); text-decoration: underline; font-weight: 600; }
+
+  .tags-row {
+    font-size: 15px; color: var(--muted); margin: 32px 0 24px;
+    padding-bottom: 16px; border-bottom: 1px solid var(--border);
+  }
+  .tags-row .sep { margin: 0 12px; color: var(--border); }
+
+  /* ---------- Intro paras ---------- */
+  .intro-paras p {
+    font-size: 18px; margin-bottom: 18px; max-width: 850px;
+  }
+
+  /* ---------- Manifesto reveal ---------- */
+  .manifesto {
+    padding: 72px 0; border-top: 1px solid var(--border); margin-top: 72px;
+  }
+  .manifesto-text {
+    font-size: clamp(22px, 2.6vw, 32px); font-weight: 600; line-height: 1.35;
+  }
+  .manifesto-text .w {
+    display: inline-block; transition: color 0.5s ease, transform 0.5s ease;
+    transform: translateY(6px); color: var(--border);
+  }
+  .manifesto-text .w.lit { color: var(--ink); transform: translateY(0); }
+  .manifesto-text .em.lit { color: var(--cor-blue); }
+
+  /* ---------- Section "Listening" — split with photo ---------- */
+  .listening {
+    margin: 96px 0 0; background: var(--cor-blue); color: #fff;
+    padding: 80px 0; overflow: hidden;
+  }
+  .listening-inner {
+    max-width: 1100px; margin: 0 auto; padding: 0 32px;
+    display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center;
+  }
+  .listening .eyebrow {
+    font-size: 13px; letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 20px; color: var(--eu-yellow); font-weight: 700;
+  }
+  .listening h2 {
+    font-size: clamp(28px, 3.4vw, 42px); font-weight: 700; line-height: 1.15;
+    letter-spacing: -0.01em; margin-bottom: 20px;
+  }
+  .listening p {
+    font-size: 17px; line-height: 1.6; opacity: 0.92;
+  }
+  .listening cite {
+    display: block; font-style: italic; opacity: 0.75; font-size: 14px; margin-top: 18px;
+  }
+  .listening-figure {
+    position: relative; overflow: hidden; border-radius: 0;
+    aspect-ratio: 3 / 2;
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 1s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .listening-figure.lit { opacity: 1; transform: translateY(0); }
+  .listening-figure img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 8s ease-out;
+  }
+  .listening-figure.lit img { transform: scale(1.04); }
+  .listening-figure .cap {
+    position: absolute; bottom: 10px; left: 12px;
+    background: rgba(0,0,0,0.55); color: #fff; font-size: 11px; padding: 4px 10px;
+  }
+  @media (max-width: 760px) {
+    .listening-inner { grid-template-columns: 1fr; gap: 32px; }
+  }
+
+  /* ---------- Countdown ---------- */
+  .countdown-wrap { background: var(--cor-blue-light); padding: 56px 32px; }
+  .countdown-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center;
+  }
+  @media (max-width: 760px) { .countdown-inner { grid-template-columns: 1fr; gap: 32px; } }
+  .countdown-head h2 {
+    font-size: 28px; font-weight: 700; color: var(--cor-blue); margin-bottom: 12px; line-height: 1.2;
+  }
+  .countdown-head p { color: var(--ink); font-size: 16px; max-width: 420px; }
+  .countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .count-cell {
+    background: #fff; border: 2px solid var(--cor-blue); padding: 20px 8px; text-align: center;
+  }
+  .count-num {
+    display: block; font-size: clamp(28px, 4vw, 44px);
+    font-weight: 700; color: var(--cor-blue); line-height: 1;
+  }
+  .count-label {
+    margin-top: 10px; font-size: 12px; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--muted); font-weight: 600;
+  }
+
+  /* ---------- Section "Echoes" — the narrative bridge ---------- */
+  .echoes {
+    position: relative; margin-top: 0; min-height: 70vh;
+    display: flex; align-items: flex-end; justify-content: center;
+    overflow: hidden; color: #fff; padding: 80px 32px 56px;
+  }
+  .echoes::before {
+    content: ''; position: absolute; inset: 0; z-index: 0;
+    background-image: url('images/echoes-fragmented-world.jpg');
+    background-size: cover; background-position: center;
+    transform: translate3d(0, var(--esy, 0px), 0);
+    will-change: transform;
+  }
+  @media (max-width: 759px) {
+    .echoes::before { background-image: url('images/echoes-fragmented-world-m.jpg'); }
+  }
+  .echoes::after {
+    content: ''; position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(180deg, rgba(0,0,0,0.0) 0%, rgba(0,0,0,0.35) 50%, rgba(0,34,102,0.85) 100%);
+  }
+  .echoes-inner {
+    position: relative; z-index: 2; max-width: 900px; text-align: center;
+  }
+  .echoes .eyebrow {
+    font-size: 12px; letter-spacing: 0.25em; text-transform: uppercase;
+    margin-bottom: 20px; color: var(--eu-yellow); font-weight: 700;
+  }
+  .echoes h2 {
+    font-size: clamp(28px, 4vw, 48px); font-weight: 700; line-height: 1.15;
+    letter-spacing: -0.01em; margin-bottom: 20px;
+  }
+  .echoes h2 em {
+    font-style: normal; color: var(--eu-yellow);
+  }
+  .echoes p {
+    font-size: 17px; opacity: 0.95; max-width: 640px; margin: 0 auto;
+  }
+  .echoes .caption {
+    position: absolute; z-index: 3; bottom: 12px; right: 18px;
+    font-size: 11px; opacity: 0.65;
+  }
+
+  /* ---------- Teaser ---------- */
+  .teaser { padding: 80px 32px; text-align: center; background: #fff; }
+  .teaser h2 {
+    font-size: clamp(28px, 3.5vw, 40px); font-weight: 700; color: var(--cor-blue);
+    max-width: 760px; margin: 0 auto 20px; line-height: 1.2;
+  }
+  .teaser p {
+    color: var(--muted); font-size: 17px; max-width: 520px; margin: 0 auto;
+  }
+
+  /* ---------- Share ---------- */
+  .share { padding: 48px 32px; max-width: 1100px; margin: 0 auto; }
+  .share h2 { font-size: 24px; font-weight: 700; margin-bottom: 20px; }
+  .share-row { display: flex; gap: 8px; }
+  .share-row a {
+    width: 42px; height: 42px; background: var(--cor-blue); color: #fff;
+    display: inline-flex; align-items: center; justify-content: center;
+    text-decoration: none; font-weight: 700; font-size: 16px;
+  }
+  .share-row a:hover { background: var(--cor-blue-mid); }
+
+  /* ---------- Footer ---------- */
+  footer.site-footer { background: var(--cor-blue); color: #fff; padding: 56px 32px 0; }
+  .footer-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+  }
+  @media (max-width: 760px) { .footer-inner { grid-template-columns: 1fr; } }
+  .footer-col h2 { font-size: 20px; font-weight: 700; margin-bottom: 20px; }
+  .footer-col ul { list-style: none; columns: 2; gap: 24px; }
+  .footer-col ul li { margin-bottom: 14px; break-inside: avoid; }
+  .footer-col a { color: #fff; text-decoration: underline; font-size: 15px; }
+  .footer-col.social ul { columns: 1; }
+  .footer-col.social a { display: inline-flex; align-items: center; gap: 10px; }
+  .footer-col.social .ico {
+    width: 20px; height: 20px; background: rgba(255,255,255,0.15);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 11px; border-radius: 2px; font-weight: 700;
+  }
+  .footer-cta {
+    max-width: 1100px; margin: 56px auto 0; padding: 24px 0;
+    display: flex; justify-content: flex-end; align-items: center; gap: 20px; flex-wrap: wrap;
+  }
+  .footer-cta .txt { color: #fff; font-size: 16px; }
+  .btn-yellow {
+    background: var(--eu-yellow); color: var(--cor-blue); font-weight: 700;
+    padding: 12px 28px; text-decoration: none; font-size: 16px;
+    border: 2px solid var(--eu-yellow); transition: background 0.15s;
+  }
+  .btn-yellow:hover { background: var(--eu-yellow-hover); border-color: var(--eu-yellow-hover); }
+  .btn-outline {
+    background: transparent; color: #fff; font-weight: 700;
+    padding: 12px 28px; text-decoration: none; font-size: 16px; border: 2px solid #fff;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.1); }
+  .legal {
+    background: var(--cor-blue-mid); color: #fff; padding: 20px 32px; margin-top: 32px; font-size: 14px;
+  }
+  .legal-inner {
+    max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 24px;
+  }
+  .legal a { color: #fff; text-decoration: underline; }
+
+  @media (max-width: 640px) {
+    .hero-inner, .content-shell, .share, .countdown-wrap, .teaser,
+    footer.site-footer, .legal, .listening-inner, .echoes { padding-left: 20px; padding-right: 20px; }
+    .eu-banner { padding: 6px 16px; flex-wrap: wrap; }
+    header.site-header { padding: 12px 16px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-media, .echoes::before { transform: none !important; transition: none !important; }
+    .hero-chips, .hero h1, .hero .tagline, .hero .meta { opacity: 1 !important; transform: none !important; animation: none !important; }
+    .listening-figure { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="eu-banner">
+  <span class="flag"></span>
+  <span>An official website of the European Union</span>
+  <a href="#" class="verify">How do you know?</a>
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="logo-group" aria-label="European Committee of the Regions homepage">
+      <img class="cor-logo-img" src="images/CoR_logo.png" alt="European Committee of the Regions" width="710" height="637">
+    </a>
+    <div class="header-punchline">
+      <strong>EuroPCom 2027</strong><span class="sep">·</span>Navigating <span class="accent">fragmented</span> realities
+    </div>
+    <div class="header-right">
+      <a href="#">EN ⌄</a>
+      <div class="search-box" role="search">
+        <input type="text" placeholder="Search" aria-label="Search">
+        <button type="button" aria-label="Search">⌕</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-media" id="hero-media"></div>
+  <div class="hero-scrim"></div>
+  <div class="hero-inner">
+    <div class="hero-chips">
+      <span class="chip-yellow">Flagship event</span>
+      <span class="chip-date">3–4 June 2027</span>
+    </div>
+    <h1>EuroPCom 2027</h1>
+    <p class="tagline">Navigating fragmented realities.</p>
+    <div class="meta">
+      <div><span class="ico">📍</span> Brussels (Belgium)</div>
+      <div><span class="ico">🕐</span> 3–4 June 2027</div>
+    </div>
+  </div>
+  <div class="hero-credit">© European Union / Emile Windal</div>
+</section>
+
+<!-- TOC -->
+<div class="toc">
+  <h2>On this page</h2>
+  <ul>
+    <li><a href="#theme">The theme</a></li>
+    <li><a href="#listening">Who is really listening?</a></li>
+    <li><a href="#countdown">Save the date</a></li>
+    <li><a href="#echoes">From proximity to navigation</a></li>
+  </ul>
+</div>
+
+<!-- ============ THEME ============ -->
+<section class="content-shell" id="theme">
+  <div class="tags-row">
+    <span>Public communication</span><span class="sep">|</span><span>Institutional affairs</span>
+  </div>
+
+  <div class="intro-paras">
+    <p>The 11th edition of EuroPCom — the European Public Communication Conference — brings together public communicators from across Europe and beyond.</p>
+    <p>Full programme, speakers and registration will be announced in the coming months.</p>
+  </div>
+
+  <div class="manifesto" id="manifesto">
+    <p class="manifesto-text">
+      <span class="w">Our</span>
+      <span class="w">audiences</span>
+      <span class="w">no</span>
+      <span class="w">longer</span>
+      <span class="w">share</span>
+      <span class="w">one</span>
+      <span class="w">reality.</span>
+      <span class="w em">EuroPCom&nbsp;2027</span>
+      <span class="w">asks</span>
+      <span class="w">how</span>
+      <span class="w">public</span>
+      <span class="w">communicators</span>
+      <span class="w">navigate</span>
+      <span class="w">— and</span>
+      <span class="w">bridge —</span>
+      <span class="w em">fragmented&nbsp;realities.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ============ LISTENING ============ -->
+<section class="listening" id="listening">
+  <div class="listening-inner">
+    <div>
+      <div class="eyebrow">The question we're asking</div>
+      <h2>Europe speaks.<br>But who is really listening?</h2>
+      <p>Public communicators have never produced more content, on more channels, with more care. And yet audiences live in parallel universes, each with its own facts, pace and frame of reference. Reaching them is no longer a distribution problem — it is a listening problem.</p>
+      <cite>— echoed from EuroPCom 2026, Workshop 2</cite>
+    </div>
+    <figure class="listening-figure" id="listening-figure">
+      <img src="images/listening-workshop2.jpg"
+           srcset="images/listening-workshop2-m.jpg 1200w, images/listening-workshop2.jpg 2400w"
+           sizes="(max-width: 760px) 100vw, 55vw"
+           alt="Two women at a EuroPCom 2026 workshop, one in the foreground wearing red, one in the middle ground in blue with expressive gesture"
+           loading="lazy">
+      <figcaption class="cap">© European Union / Emile Windal</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ COUNTDOWN ============ -->
+<section class="countdown-wrap" id="countdown">
+  <div class="countdown-inner">
+    <div class="countdown-head">
+      <h2>Save the date</h2>
+      <p>The 11th EuroPCom opens at the European Committee of the Regions in Brussels on 3 June 2027.</p>
+    </div>
+    <div class="countdown-grid" aria-live="polite" aria-atomic="true">
+      <div class="count-cell"><span class="count-num" id="d-days">—</span><div class="count-label">Days</div></div>
+      <div class="count-cell"><span class="count-num" id="d-hours">—</span><div class="count-label">Hours</div></div>
+      <div class="count-cell"><span class="count-num" id="d-mins">—</span><div class="count-label">Min</div></div>
+      <div class="count-cell"><span class="count-num" id="d-secs">—</span><div class="count-label">Sec</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ECHOES — the narrative bridge ============ -->
+<section class="echoes" id="echoes">
+  <div class="echoes-inner">
+    <div class="eyebrow">Echoes from 2026</div>
+    <h2>From <em>creating proximity</em><br>to <em>navigating fragmentation</em>.</h2>
+    <p>EuroPCom 2026 asked how we create proximity in a fragmented world. One year on, the fragmentation has deepened. 2027 asks the next question: how do we navigate it together?</p>
+  </div>
+  <div class="caption">© European Union / Emile Windal · EuroPCom 2026</div>
+</section>
+
+<!-- ============ TEASER ============ -->
+<section class="teaser" id="coming">
+  <h2>Programme, speakers and registration coming soon.</h2>
+  <p>Stay tuned via the European Committee of the Regions channels.</p>
+</section>
+
+<!-- Share -->
+<section class="share">
+  <h2>Share</h2>
+  <div class="share-row">
+    <a href="#" aria-label="Facebook">f</a>
+    <a href="#" aria-label="LinkedIn">in</a>
+    <a href="#" aria-label="X">X</a>
+    <a href="#" aria-label="WhatsApp">W</a>
+    <a href="#" aria-label="Email">✉</a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h2>Explore our resources</h2>
+      <ul>
+        <li><a href="#">Archives</a></li>
+        <li><a href="#">eTranslation</a></li>
+        <li><a href="#">Mobile application</a></li>
+        <li><a href="#">Podcasts</a></li>
+        <li><a href="#">Live webstreaming</a></li>
+        <li><a href="#">Host an event at the CoR</a></li>
+        <li><a href="#">Visual identity</a></li>
+      </ul>
+    </div>
+    <div class="footer-col social">
+      <h2>Follow us</h2>
+      <ul>
+        <li><a href="#"><span class="ico">in</span> LinkedIn</a></li>
+        <li><a href="#"><span class="ico">IG</span> Instagram</a></li>
+        <li><a href="#"><span class="ico">f</span> Facebook</a></li>
+        <li><a href="#"><span class="ico">X</span> X</a></li>
+        <li><a href="#"><span class="ico">YT</span> YouTube</a></li>
+        <li><a href="#"><span class="ico">Fl</span> Flickr</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-cta">
+    <span class="txt">Sign up for our newsletter</span>
+    <a href="#" class="btn-yellow">Subscribe</a>
+    <a href="#" class="btn-outline">Contact us</a>
+  </div>
+  <div class="legal">
+    <div class="legal-inner">
+      <a href="#">Accessibility</a>
+      <a href="#">Cookies</a>
+      <a href="#">Data protection</a>
+      <a href="#">Environment</a>
+      <a href="#">Legal notice</a>
+      <a href="#">Transparency</a>
+      <a href="#">Sitemap</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // --- Hero parallax (image moves slower than scroll, subtle zoom)
+  if (!reduceMotion) {
+    const heroMedia = document.getElementById('hero-media');
+    const hero = document.querySelector('.hero');
+    let ticking = false;
+    function updateHero() {
+      const rect = hero.getBoundingClientRect();
+      const h = rect.height || 1;
+      const progress = Math.max(0, Math.min(1, -rect.top / h));
+      const sy = progress * h * 0.35; // image moves 35% of hero height
+      const sz = 1 + progress * 0.06;  // subtle zoom
+      heroMedia.style.setProperty('--sy', sy + 'px');
+      heroMedia.style.setProperty('--sz', sz.toFixed(3));
+      ticking = false;
+    }
+    window.addEventListener('scroll', () => {
+      if (!ticking) { requestAnimationFrame(updateHero); ticking = true; }
+    }, { passive: true });
+    updateHero();
+  }
+
+  // --- Echoes section parallax
+  if (!reduceMotion) {
+    const echoes = document.getElementById('echoes');
+    let ticking2 = false;
+    function updateEchoes() {
+      const rect = echoes.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const p = (vh - rect.top) / (vh + rect.height);
+      const sy = (p - 0.5) * 80; // ±40px
+      echoes.style.setProperty('--esy', sy.toFixed(1) + 'px');
+      ticking2 = false;
+    }
+    window.addEventListener('scroll', () => {
+      if (!ticking2) { requestAnimationFrame(updateEchoes); ticking2 = true; }
+    }, { passive: true });
+    updateEchoes();
+  }
+
+  // --- Manifesto word-by-word reveal
+  const words = document.querySelectorAll('.manifesto-text .w');
+  if (reduceMotion) {
+    words.forEach(w => w.classList.add('lit'));
+  } else {
+    const manifesto = document.getElementById('manifesto');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        words.forEach((w, i) => setTimeout(() => w.classList.add('lit'), i * 80));
+        io.disconnect();
+      });
+    }, { threshold: 0.3 });
+    io.observe(manifesto);
+  }
+
+  // --- Listening figure reveal
+  const listeningFig = document.getElementById('listening-figure');
+  if (listeningFig) {
+    if (reduceMotion) {
+      listeningFig.classList.add('lit');
+    } else {
+      const io2 = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('lit');
+            io2.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2 });
+      io2.observe(listeningFig);
+    }
+  }
+
+  // --- Countdown
+  const target = new Date('2027-06-03T09:00:00+02:00').getTime();
+  const pad = (n) => String(n).padStart(2, '0');
+  const els = {
+    days: document.getElementById('d-days'),
+    hours: document.getElementById('d-hours'),
+    mins: document.getElementById('d-mins'),
+    secs: document.getElementById('d-secs'),
+  };
+  function tick() {
+    const diff = Math.max(0, target - Date.now());
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const mins = Math.floor((diff % 3600000) / 60000);
+    const secs = Math.floor((diff % 60000) / 1000);
+    els.days.textContent = days;
+    els.hours.textContent = pad(hours);
+    els.mins.textContent = pad(mins);
+    els.secs.textContent = pad(secs);
+  }
+  tick();
+  setInterval(tick, 1000);
+</script>
+
+</body>
+</html>
